@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import WispMotionPreview from "../../WispMotionPreview";
 import { siteConfig } from "../../site";
-import { GeometricDivider, SakuraBranch, SectionOrnament } from "../../decorative/SakuraGeometry";
+import { GeometricDivider, SakuraBranch } from "../../decorative/SakuraGeometry";
 import { GlitchGroup, GlitchText } from "../../GlitchSystem";
 
 const title = "Wisp Case Study | Product Analytics, AI & Automation | K3";
@@ -52,7 +52,7 @@ export default function WispCaseStudy() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
     <nav className="case-nav shell" aria-label="Case study navigation"><Link className="brand" href="/"><span>K3LABS</span><i /></Link><Link href="/#work">← All selected work</Link></nav>
 
-    <header className="case-hero shell">
+    <header className="case-hero case-hero-compact shell">
       <SakuraBranch className="case-hero-sakura" />
       <span>WISP GUIDE · FLAGSHIP CASE STUDY · 2026</span>
       <h1><GlitchText type="signal" trigger="load" duration={260} delay={260}>Wisp</GlitchText></h1>
@@ -68,10 +68,8 @@ export default function WispCaseStudy() {
       <article><strong>69.3%</strong><span>COMPLETION RATE</span></article>
       <article><strong>8</strong><span>PURCHASE REQUESTS</span></article>
     </div></section>
-    <SectionOrnament />
-
     <section className="case-visual"><div className="shell">
-      <div className="case-visual-head"><div><span className="case-section-label">PRODUCT VIEW</span><h2>From structured answers to useful guidance.</h2></div><p>This interactive system view uses the existing product flow to show the input, deterministic logic, and controlled output without inventing product screenshots.</p></div>
+      <div className="case-visual-head"><div><span className="case-section-label">PRODUCT VIEW</span><h2>From structured answers to useful guidance.</h2></div><p>Step through the assessment, pattern matching, and guidance shown to the user.</p></div>
       <div className="feature-visual"><WispMotionPreview language="en" /></div>
     </div></section>
 

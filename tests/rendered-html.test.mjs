@@ -10,6 +10,7 @@ const requiredRoutes = [
   "services/index.html",
   "websites/index.html",
   "case-studies/wisp/index.html",
+  "case-studies/offline-uat-qa/index.html",
   "case-studies/personal-intelligence-lab/index.html",
   "demos/cafe/index.html",
   "demos/restaurant/index.html",
@@ -81,14 +82,15 @@ test("preserves the focused homepage hierarchy and verified Wisp metrics", () =>
   assert.match(homepage, /<strong>70<\/strong>/);
   assert.match(homepage, /<strong>69\.3%<\/strong>/);
   assert.match(homepage, /Data Analyst &amp; Automation Engineer · Product Builder/);
-  assert.match(homepage, /I turn complex/);
-  assert.match(homepageText, /systems\s+that/);
-  assert.match(homepageText, /make\s+sense\./);
+  assert.match(homepageText, /I build tools for\s+payment operations, UAT, and reporting/);
+  assert.match(homepage, /aria-label="View case studies"/);
+  assert.match(homepage, /href="\/case-studies\/offline-uat-qa\/"/);
+  assert.match(homepage, /Site effects &amp; soundtrack/);
+  assert.doesNotMatch(homepage, /Enter K3Labs|class="sound-dock"/);
   assert.match(homepage, /Schema review/);
   assert.match(homepage, /INPUT/);
-  assert.match(homepage, /EVALUATE/);
-  assert.match(homepage, /CLASSIFY/);
-  assert.match(homepage, /EXPLAIN/);
+  assert.match(homepage, /Validation example · Synthetic data/);
+  assert.match(homepage, /Play preview/);
   assert.match(homepage, /class="capability-thread" aria-hidden="true"/);
   assert.equal((homepage.match(/class="homepage-demo-card"/g) ?? []).length, 3);
   assert.doesNotMatch(homepage, /class="hero-focus(?:\s|")/);
@@ -123,7 +125,6 @@ test("exports the scoped site-wide glitch system on every requested route", () =
   const cssDir = join(outDir, "_next/static/css");
   const css = readdirSync(cssDir).filter(file => file.endsWith(".css")).map(file => readFileSync(join(cssDir, file), "utf8")).join("\n");
 
-  assert.match(homepage, /system-glitch-group system-glitch-transmission classification-flow/);
   assert.match(homepage, /system-glitch-text system-glitch-signal[^>]*data-text="Wisp"/);
   assert.match(wisp, /23 QUESTIONS · 2 LANGUAGES/);
   assert.match(wisp, /system-glitch-group system-glitch-transmission architecture-grid/);
@@ -232,7 +233,7 @@ test("exports the current hero glitch stages with reduced-motion safeguards", ()
   assert.match(homepage, /class="button primary hero-primary-cta"/);
   assert.match(homepage, /class="hero-cta-label" data-text=/);
   assert.match(homepage, /class="hero-cta-arrow"/);
-  assert.match(homepage, /class="hero-glitch-word hero-glitch-target" data-text="systems"/);
+  assert.match(homepage, /class="hero-cta-label" data-text="View case studies"/);
   assert.match(css, /@keyframes hero-glass-fracture/);
   assert.match(css, /@keyframes hero-glass-fracture-alt/);
   assert.match(css, /@keyframes k3-signal-main/);

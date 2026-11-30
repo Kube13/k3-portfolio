@@ -83,7 +83,8 @@ export function GlitchText({
 }) {
   const { targetRef, active, activate } = useGlitchTrigger<HTMLSpanElement>({ trigger, duration, delay });
 
-  return <span
+  return <><span className="glitch-accessible-text">{children}</span><span
+    aria-hidden="true"
     ref={targetRef}
     className={`system-glitch-text system-glitch-${type} ${className}`.trim()}
     data-text={children}
@@ -91,7 +92,7 @@ export function GlitchText({
     data-glitch-active={active ? "true" : "false"}
     onPointerEnter={trigger === "interaction" ? activate : undefined}
     onFocus={trigger === "interaction" ? activate : undefined}
-  >{children}</span>;
+  >{children}</span></>;
 }
 
 export function GlitchGroup({
