@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import UatExample from "./UatExample";
 import WispMotionPreview from "./WispMotionPreview";
 import WebsitePreview, { type WebsitePreviewSlug } from "./WebsitePreview";
 import { portfolioCopy } from "./portfolio-copy";
@@ -8,7 +9,7 @@ import { usePortfolioLanguage } from "./usePortfolioLanguage";
 import { HeroGarden, SakuraBranch, SectionOrnament } from "./decorative/SakuraGeometry";
 import SiteNav from "./SiteNav";
 import { DEBUG_BLOSSOM, HERO_GLITCH_LOOP_MS, HERO_GLITCH_SLOT_MS, useHeroGlitch } from "./useHeroGlitch";
-import { GlitchGroup, GlitchText } from "./GlitchSystem";
+import { GlitchText } from "./GlitchSystem";
 
 const websiteSlugs: WebsitePreviewSlug[] = ["cafe", "restaurant", "law-firm"];
 
@@ -39,32 +40,12 @@ function DataWorkflowPreview({ language }: { language: "en" | "my" }) {
   </div>;
 }
 
-function ClassificationPreview() {
-  return <div className="project-system-preview classification-preview" aria-hidden="true">
-    <div className="system-preview-head"><span>CATEGORY CLASSIFICATION</span><span>REPEATABLE PIPELINE</span></div>
-    <GlitchGroup className="classification-flow" duration={1100}>
-      <div data-glitch-node data-glitch-step="0"><small>01</small><b data-glitch-label data-text="INPUT">INPUT</b></div><i data-glitch-arrow data-glitch-step="0">→</i>
-      <div data-glitch-node data-glitch-step="1"><small>02</small><b data-glitch-label data-text="EVALUATE">EVALUATE</b></div><i data-glitch-arrow data-glitch-step="1">→</i>
-      <div data-glitch-node data-glitch-step="2"><small>03</small><b data-glitch-label data-text="CLASSIFY">CLASSIFY</b></div><i data-glitch-arrow data-glitch-step="2">→</i>
-      <div data-glitch-node data-glitch-step="3"><small>04</small><b data-glitch-label data-text="EXPLAIN">EXPLAIN</b></div>
-    </GlitchGroup>
-  </div>;
-}
-
-function GlitchAccent({ children }: { children: string }) {
-  return <>{children.split(/(\s+)/).map((part, index) => {
-    const isTarget = /^systems$/i.test(part);
-    if (!isTarget) return part;
-
-    return <span className="hero-glitch-word hero-glitch-target" data-text={part} key={`${part}-${index}`}>{part}</span>;
-  })}</>;
-}
-
 export default function Home() {
   const { language, chooseLanguage } = usePortfolioLanguage();
   const glitch = useHeroGlitch();
   const t = portfolioCopy[language];
-  const selectedProjects = t.work.projects.slice(0, 2);
+  const lab = t.work.projects[0];
+  const burmese = language === "my";
   const websiteExamples = t.demos.items.slice(0, 3);
   const navigationLinks = [
     { href: "#work", label: t.nav.work },
@@ -101,43 +82,53 @@ export default function Home() {
       <div className="eyebrow"><span>{t.hero.eyebrow}</span></div>
       <div className="hero-grid">
         <div className="hero-copy">
-          <h1 className="hero-role">{t.hero.kicker}</h1>
-          <p className="hero-statement">{t.hero.titleLead}<em><GlitchAccent>{t.hero.titleAccent}</GlitchAccent></em></p>
+          <p className="hero-role">{t.hero.kicker}</p>
+          <h1 className="hero-statement">{t.hero.titleLead}<em>{t.hero.titleAccent}</em></h1>
           <p className="hero-intro">{t.hero.body}</p>
-          <div className="actions"><Link className="button primary hero-primary-cta" href="#work"><span className="hero-cta-label" data-text={t.hero.workCta}>{t.hero.workCta}</span><span className="hero-cta-arrow">↘</span></Link><a className="hero-secondary-cta" href="/k3-cv.html" target="_blank" rel="noreferrer">{t.hero.cvCta} <span>↗</span></a></div>
+          <div className="actions"><Link className="button primary hero-primary-cta" href="#work" aria-label={t.hero.workCta}><span aria-hidden="true" className="hero-cta-label" data-text={t.hero.workCta}>{t.hero.workCta}</span><span className="hero-cta-arrow" aria-hidden="true">↘</span></Link><a className="hero-secondary-cta" href="/k3-cv.html" target="_blank" rel="noreferrer">{t.hero.cvCta} <span>↗</span></a></div>
         </div>
         <HeroGarden />
+      </div>
+      <div className="hero-projects">
+        <Link href="/case-studies/offline-uat-qa"><strong>Offline UAT QA</strong><span>{burmese ? "API request များကို offline စစ်ဆေးခြင်း" : "Offline API request validation"}</span></Link>
+        <Link href="/case-studies/wisp"><strong>Wisp</strong><span>{burmese ? "နှစ်ဘာသာသုံး product နှင့် funnel analysis" : "Bilingual product and funnel analysis"}</span></Link>
       </div>
     </header>
 
     <section className="section shell selected-work" id="work">
       <div className="section-head"><div><span className="index">{t.work.label}</span><h2>{t.work.title}</h2></div><p>{t.work.intro}</p></div>
-      <article className="feature-card">
-        <div className="feature-copy">
-          <div className="tags"><span>{t.work.flagship}</span><span>{t.work.live}</span></div>
-          <h3><GlitchText type="signal" duration={220}>Wisp</GlitchText></h3>
-          <p className="project-role">{t.work.wispRole}</p>
-          <p className="lede">{t.work.wispLede}</p>
-          <p>{t.work.wispBody}</p>
-          <div className="metric-context">{t.work.metricContext}</div>
-          <div className="metrics"><div><strong>101</strong><small>{t.work.metrics[0]}</small></div><div><strong>70</strong><small>{t.work.metrics[1]}</small></div><div><strong>69.3%</strong><small>{t.work.metrics[2]}</small></div></div>
-          <div className="feature-links"><Link className="text-link" href="/case-studies/wisp">{t.work.caseStudy} <span>→</span></Link><a className="text-link" href="https://wispguide.com/" target="_blank" rel="noreferrer">{t.work.liveProduct} <span>↗</span></a></div>
-        </div>
-        <div className="feature-visual"><WispMotionPreview language={language} /></div>
-      </article>
-
       <div className="selected-project-grid">
-        {selectedProjects.map((project, index) => <article className="selected-project" key={project.name}>
-          <div className="selected-project-visual">{index === 0 ? <DataWorkflowPreview language={language} /> : <ClassificationPreview />}</div>
+        <article className="selected-project">
+          <div className="selected-project-visual"><UatExample language={language} /></div>
           <div className="selected-project-copy">
-            <div className="project-meta"><small>{project.type}</small></div>
-            <h3>{project.name}</h3><p className="project-role">{project.role}</p><p>{project.line}</p>
-            <div className="tool-row">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
-            {index === 0
-              ? <Link className="card-link" href="/case-studies/personal-intelligence-lab">{t.work.caseStudy} <span>→</span></Link>
-              : <a className="card-link" href="https://github.com/Kube13" target="_blank" rel="noreferrer">{t.work.viewBuild} <span>↗</span></a>}
+            <div className="project-meta"><small>{burmese ? "လုပ်ငန်းသုံး QA ကိရိယာ" : "OPERATIONS TOOL · UAT"}</small></div>
+            <h3>Offline UAT QA</h3>
+            <p className="project-role">{burmese ? "Business analysis · စစ်ဆေးမှု စည်းမျဉ်းများ" : "Business analysis · Validation rules · Tool development"}</p>
+            <p>{burmese ? "API request တွေကို offline စစ်ဆေးပြီး ပြင်ဆင်ရမယ့် field နဲ့ အကြောင်းရင်းကို ပြပေးတဲ့ ကိရိယာပါ။" : "I built an offline validator that points support staff to the field, rule, and correction when a UAT request fails."}</p>
+            <Link className="card-link" href="/case-studies/offline-uat-qa" aria-label={`${t.work.caseStudy} · Offline UAT QA`}>{t.work.caseStudy} <span aria-hidden="true">→</span></Link>
           </div>
-        </article>)}
+        </article>
+        <article className="selected-project">
+          <div className="selected-project-visual wisp-project-visual"><WispMotionPreview language={language} /></div>
+          <div className="selected-project-copy">
+            <div className="project-meta"><small>{t.work.flagship}</small></div>
+            <h3><GlitchText type="signal" duration={220}>Wisp</GlitchText></h3>
+            <p className="project-role">{t.work.wispRole}</p>
+            <p>{t.work.wispLede} {t.work.wispBody}</p>
+            <div className="metric-context">{t.work.metricContext}</div>
+            <div className="metrics"><div><strong>101</strong><small>{t.work.metrics[0]}</small></div><div><strong>70</strong><small>{t.work.metrics[1]}</small></div><div><strong>69.3%</strong><small>{t.work.metrics[2]}</small></div></div>
+            <div className="feature-links"><Link className="card-link" href="/case-studies/wisp" aria-label={`${t.work.caseStudy} · Wisp`}>{t.work.caseStudy} <span aria-hidden="true">→</span></Link><a className="text-link" href="https://wispguide.com/" target="_blank" rel="noreferrer">{t.work.liveProduct} <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article className="selected-project">
+          <div className="selected-project-visual"><DataWorkflowPreview language={language} /></div>
+          <div className="selected-project-copy">
+            <div className="project-meta"><small>{lab.type}</small></div>
+            <h3>{lab.name}</h3><p className="project-role">{lab.role}</p><p>{lab.line}</p>
+            <div className="tool-row">{lab.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+            <Link className="card-link" href="/case-studies/personal-intelligence-lab" aria-label={`${t.work.caseStudy} · ${lab.name}`}>{t.work.caseStudy} <span aria-hidden="true">→</span></Link>
+          </div>
+        </article>
       </div>
     </section>
     <SectionOrnament />

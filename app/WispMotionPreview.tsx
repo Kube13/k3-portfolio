@@ -14,8 +14,8 @@ const motionCopy = {
     previous: "Previous Wisp preview",
     next: "Next Wisp preview",
     choose: "Choose animation state",
-    manual: "MANUAL CONTROLS",
-    loop: "AUTO LOOP · PAUSES ON HOVER",
+    play: "Play preview",
+    pause: "Pause preview",
     details: "Key details",
     slides: [
       { id: "input", label: "Structured responses captured", eyebrow: "INPUT · 23 RESPONSES", title: "Structured responses captured.", copy: "Wisp collects 23 answers about connection, conflict, trust, closeness, and emotional safety. The assessment works in both English and Burmese.", tags: ["CONNECTION", "CONFLICT", "TRUST", "EN / MY"] },
@@ -30,8 +30,8 @@ const motionCopy = {
     previous: "Wisp ရဲ့ အရင်အဆင့်ကို ကြည့်ရန်",
     next: "Wisp ရဲ့ နောက်အဆင့်ကို ကြည့်ရန်",
     choose: "လုပ်ဆောင်ပုံအဆင့်ကို ရွေးချယ်ရန်",
-    manual: "ကိုယ်တိုင် ထိန်းချုပ်ရန်",
-    loop: "အလိုအလျောက် ပြန်လည်ပြသသည် · HOVER လုပ်လျှင် ခေတ္တရပ်မည်",
+    play: "အလိုအလျောက် ပြသရန်",
+    pause: "ခေတ္တရပ်ရန်",
     details: "အဓိကအချက်များ",
     slides: [
       { id: "input", label: "စနစ်တကျ အဖြေများ စုဆောင်းခြင်း", eyebrow: "INPUT · အဖြေ 23 ခု", title: "စနစ်တကျ အဖြေများကို စုဆောင်းပါတယ်။", copy: "Wisp က connection၊ conflict၊ trust၊ closeness နဲ့ emotional safety ဆိုင်ရာ အဖြေ 23 ခုကို စုဆောင်းပါတယ်။ Assessment ကို English နဲ့ မြန်မာ နှစ်ဘာသာစလုံးနဲ့ အသုံးပြုနိုင်ပါတယ်။", tags: ["CONNECTION", "CONFLICT", "TRUST", "EN / MY"] },
@@ -64,7 +64,7 @@ export default function WispMotionPreview({ language }: { language: Language }) 
   const t = motionCopy[language];
   const slides = t.slides;
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [cycle, setCycle] = useState(0);
 
@@ -77,20 +77,22 @@ export default function WispMotionPreview({ language }: { language: Language }) 
   }, []);
 
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (!playing || reducedMotion) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
       setCycle((current) => current + 1);
     }, SLIDE_DURATION);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, cycle, slides.length]);
+  }, [playing, reducedMotion, cycle, slides.length]);
 
   const move = (direction: -1 | 1) => {
+    setPlaying(false);
     setActive((current) => (current + direction + slides.length) % slides.length);
     setCycle((current) => current + 1);
   };
 
   const choose = (index: number) => {
+    setPlaying(false);
     setActive(index);
     setCycle((current) => current + 1);
   };
@@ -100,10 +102,6 @@ export default function WispMotionPreview({ language }: { language: Language }) 
     role="region"
     aria-roledescription="carousel"
     aria-label={t.region}
-    onMouseEnter={() => setPaused(true)}
-    onMouseLeave={() => setPaused(false)}
-    onFocusCapture={() => setPaused(true)}
-    onBlurCapture={() => setPaused(false)}
   >
     <div className="motion-head"><span>{t.heading}</span><span>{t.summary}</span></div>
 
@@ -115,7 +113,7 @@ export default function WispMotionPreview({ language }: { language: Language }) 
     </button>
 
     <div className="motion-stage">
-      <div className="motion-state" aria-live="polite">{slides[active].label}</div>
+      <div className="motion-state" aria-live={playing && !reducedMotion ? "off" : "polite"}>{slides[active].label}</div>
       <div className={`motion-slide motion-slide-${slides[active].id}`} key={`${slides[active].id}-${cycle}`}>
         <ExplanationSlide {...slides[active]} detailsLabel={t.details} />
       </div>
@@ -132,7 +130,7 @@ export default function WispMotionPreview({ language }: { language: Language }) 
           aria-current={index === active ? "step" : undefined}
         ><span key={`${slide.id}-${cycle}`} /></button>)}
       </div>
-      <small>{reducedMotion ? t.manual : t.loop}</small>
+      {!reducedMotion && <button className="motion-playback" type="button" onClick={() => setPlaying(!playing)}>{playing ? t.pause : t.play}</button>}
     </div>
   </div>;
 }
