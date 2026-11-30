@@ -10,8 +10,6 @@ const requiredRoutes = [
   "services/index.html",
   "websites/index.html",
   "case-studies/wisp/index.html",
-  "case-studies/offline-uat-qa/index.html",
-  "case-studies/personal-intelligence-lab/index.html",
   "demos/cafe/index.html",
   "demos/restaurant/index.html",
   "demos/law-firm/index.html",
@@ -43,12 +41,9 @@ test("exports SEO metadata and static discovery files", () => {
 
 test("exports descriptive case-study metadata and dated Wisp evidence", () => {
   const wisp = readRoute("case-studies/wisp/index.html");
-  const lab = readRoute("case-studies/personal-intelligence-lab/index.html");
 
   assert.match(wisp, /Wisp Case Study \| Product Analytics, AI &amp; Automation \| K3/);
   assert.match(wisp, /FUNNEL SNAPSHOT · AUGUST 2026/);
-  assert.match(lab, /Personal Intelligence Lab \| Data Analytics Case Study \| K3/);
-  assert.match(lab, /SYSTEM IN DEVELOPMENT/);
 });
 
 test("exports the shared accessible navigation on portfolio entry routes", () => {
@@ -82,14 +77,11 @@ test("preserves the focused homepage hierarchy and verified Wisp metrics", () =>
   assert.match(homepage, /<strong>70<\/strong>/);
   assert.match(homepage, /<strong>69\.3%<\/strong>/);
   assert.match(homepage, /Data Analyst &amp; Automation Engineer · Product Builder/);
-  assert.match(homepageText, /I build tools for\s+payment operations, UAT, and reporting/);
+  assert.match(homepageText, /I build tools for\s+payment operations and reporting/);
   assert.match(homepage, /aria-label="View case studies"/);
-  assert.match(homepage, /href="\/case-studies\/offline-uat-qa\/"/);
   assert.match(homepage, /Site effects &amp; soundtrack/);
   assert.doesNotMatch(homepage, /Enter K3Labs|class="sound-dock"/);
-  assert.match(homepage, /Schema review/);
   assert.match(homepage, /INPUT/);
-  assert.match(homepage, /Validation example · Synthetic data/);
   assert.match(homepage, /Play preview/);
   assert.match(homepage, /class="capability-thread" aria-hidden="true"/);
   assert.equal((homepage.match(/class="homepage-demo-card"/g) ?? []).length, 3);
@@ -100,7 +92,6 @@ test("preserves the focused homepage hierarchy and verified Wisp metrics", () =>
 
 test("keeps case-study evidence and sparse geometric transitions", () => {
   const wisp = readRoute("case-studies/wisp/index.html");
-  const lab = readRoute("case-studies/personal-intelligence-lab/index.html");
 
   assert.match(wisp, /<strong>101<\/strong>/);
   assert.match(wisp, /<strong>70<\/strong>/);
@@ -109,16 +100,12 @@ test("keeps case-study evidence and sparse geometric transitions", () => {
   assert.match(wisp, /HISTORICAL, NOT REAL-TIME/);
   assert.match(wisp, /geometric-divider case-transition/);
   assert.match(wisp, /geometric-divider case-transition case-transition-final/);
-  assert.match(lab, /geometric-divider case-transition/);
-  assert.match(lab, /geometric-divider case-transition case-transition-final/);
   assert.match(wisp, /geometric-divider case-transition[^>]*aria-hidden="true"/);
-  assert.match(lab, /case-section shell case-section-orbit/);
 });
 
 test("exports the scoped site-wide glitch system on every requested route", () => {
   const homepage = readRoute("index.html");
   const wisp = readRoute("case-studies/wisp/index.html");
-  const lab = readRoute("case-studies/personal-intelligence-lab/index.html");
   const services = readRoute("services/index.html");
   const websites = readRoute("websites/index.html");
   const demos = ["cafe", "restaurant", "law-firm", "shop"].map(slug => readRoute(`demos/${slug}/index.html`));
@@ -129,9 +116,6 @@ test("exports the scoped site-wide glitch system on every requested route", () =
   assert.match(wisp, /23 QUESTIONS · 2 LANGUAGES/);
   assert.match(wisp, /system-glitch-group system-glitch-transmission architecture-grid/);
   assert.match(wisp, /system-glitch-group system-glitch-metric funnel-evidence metric-sequence/);
-  assert.match(lab, /data-corrupt="Inte▓ligence"/);
-  assert.match(lab, /data-corrupt="01—17"/);
-  assert.match(lab, /system-glitch-group system-glitch-data architecture-grid lab-pipeline/);
   assert.match(services, /data-corrupt="Prac_ical"/);
   assert.match(services, /class="interaction-number" data-text="01"/);
   assert.match(services, /system-glitch-group system-glitch-transmission service-process-trigger/);
@@ -150,6 +134,10 @@ test("exports the scoped site-wide glitch system on every requested route", () =
 
 test("does not export placeholder production links", () => {
   const publicPages = requiredRoutes.map(route => readFileSync(join(outDir, route), "utf8")).join("\n");
+  assert.doesNotMatch(publicPages, /Offline UAT QA|Personal Intelligence Lab|offline-uat-qa|personal-intelligence-lab/i);
+  for (const route of ["offline-uat-qa", "personal-intelligence-lab"]) {
+    assert.equal(existsSync(join(outDir, "case-studies", route, "index.html")), false);
+  }
   assert.doesNotMatch(publicPages, /chatgpt\.site|hello@yourdomain\.me|hello@yourbusiness\.com/);
 });
 

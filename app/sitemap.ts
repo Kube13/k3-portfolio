@@ -8,8 +8,6 @@ const routes = [
   "/services/",
   "/websites/",
   "/case-studies/wisp/",
-  "/case-studies/offline-uat-qa/",
-  "/case-studies/personal-intelligence-lab/",
   "/demos/cafe/",
   "/demos/restaurant/",
   "/demos/law-firm/",

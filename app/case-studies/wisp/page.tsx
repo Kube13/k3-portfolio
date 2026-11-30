@@ -118,7 +118,6 @@ export default function WispCaseStudy() {
 
     <section className="case-section shell"><div className="case-split">
       <article><span className="case-section-label">12 · WHAT I LEARNED</span><h2>The product is the whole chain.</h2><p className="case-section-copy">The strongest product work is not a screen. It is the connection between user need, decision logic, careful wording, operations, measurement, and sustainable delivery.</p></article>
-      <article><span className="case-section-label">EXPLORE NEXT</span><h2>See the analytics workflow.</h2><p className="case-section-copy">Personal Intelligence Lab documents how raw datasets move through profiling, cleaning, analysis, KPI framing, and decision-ready reporting.</p><div className="case-links"><Link className="card-link" href="/case-studies/personal-intelligence-lab">Explore my data analytics work <span>→</span></Link></div></article>
     </div></section>
     <GeometricDivider className="case-transition case-transition-final" />
 
