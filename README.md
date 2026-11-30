@@ -56,7 +56,6 @@ This builds the site and checks that the main routes, SEO files, CV, and certifi
 - `/services`
 - `/websites`
 - `/case-studies/wisp`
-- `/case-studies/personal-intelligence-lab`
 - `/demos/cafe`
 - `/demos/restaurant`
 - `/demos/law-firm`
